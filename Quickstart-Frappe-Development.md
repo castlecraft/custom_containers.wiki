@@ -12,8 +12,16 @@ https://github.com/castlecraft/custom_containers/assets/1040161/e612ee37-0b69-44
 
 ### Create frappe-bench
 
+Use custom `apps.json` with `./installer.py -j apps.json`
+
 https://github.com/castlecraft/custom_containers/assets/1040161/0fdc5573-350e-470f-9a32-cf582e986896
 
 ### Start bench and open site
 
 https://github.com/castlecraft/custom_containers/assets/1040161/4109ab10-6789-4237-be42-1e6e746f63b2
+
+### Stop Devcontainers
+
+Stop devcontainers gracefully to avoid any corruption.
+
+https://github.com/castlecraft/custom_containers/assets/1040161/254c7d00-00d4-4b34-9d4b-38ccb6b62f91
