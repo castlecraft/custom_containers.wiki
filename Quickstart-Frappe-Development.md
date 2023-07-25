@@ -3,7 +3,8 @@
 - Linux (Ubuntu latest LTS)
 - Docker (`curl -fsSL https://get.docker.com | bash`)
 - [Post docker installation steps](https://docs.docker.com/engine/install/linux-postinstall)
-- [VSCode](curl -fsSL https://get.docker.com -o get-docker.sh)
+- [VS Code](https://code.visualstudio.com/docs/setup/linux)
+- [VS Code Devcontainer Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
 
 ### Clone frappe_docker and reopen in devcontainer
 
