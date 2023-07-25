@@ -11,3 +11,7 @@ https://github.com/castlecraft/custom_containers/assets/1040161/e612ee37-0b69-44
 
 ### Create frappe-bench
 
+https://github.com/castlecraft/custom_containers/assets/1040161/0fdc5573-350e-470f-9a32-cf582e986896
+
+### Start bench and open site
+
