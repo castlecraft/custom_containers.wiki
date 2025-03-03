@@ -1,3 +1,23 @@
+## How to start k8s in devcontainer for local practice?
+
+Execute Following to clone and open a git repo in container.
+
+```shell
+git clone https://gitlab.com/castlecraft/k8s_bench_interface
+cd k8s_bench_interface
+cp -R devcontainer .devcontainer
+code .
+```
+
+In VSCode Re-open in Devcontainer. Once the setup is complete open the integrated terminal to find `kubectl` installed and connected to cluster for practice.
+
+<details>
+<summary>Screen recording of above commands</summary>
+
+[k3s-in-devcontainer.webm](https://github.com/user-attachments/assets/00ca096e-6925-4e7e-afab-cc856917411a)
+
+</details>
+
 ## Node
 
 VM on which containers are deployed. Server nodes are part of control-plane that is used to operate the cluster. All the containers are generally scheduled on Agent nodes. Server can be agent in case of single server "cluster".
