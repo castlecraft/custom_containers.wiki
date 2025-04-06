@@ -5,8 +5,8 @@
 Prepare frappe_docker development setup locally and open in VS Code.
 
 ```shell
-pnpm dlx degit frappe/frappe_docker frdev_demo
-cd frdev_demo
+pnpm dlx degit frappe/frappe_docker [project_name]
+cd [project_name]
 rm -rf $(ls -A | grep -Ev "development|devcontainer-example")
 mv devcontainer-example .devcontainer
 mv development/vscode-example development/.vscode
