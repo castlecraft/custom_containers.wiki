@@ -1,3 +1,36 @@
+### TLDR
+
+<details>
+
+Prepare frappe_docker development setup locally and open in VS Code.
+
+```shell
+pnpm dlx degit frappe/frappe_docker frdev_demo
+cd frdev_demo
+rm -rf $(ls -A | grep -Ev "development|devcontainer-example")
+mv devcontainer-example .devcontainer
+mv development/vscode-example development/.vscode
+code .
+```
+
+Re-open in VS Code Devcontainer and execute:
+
+```shell
+./installer.py
+```
+
+Wait for the script to complete, enter the `frappe-bench` directory and execute `bench start` to start development.
+
+
+```shell
+cd frappe-bench
+bench start
+```
+
+Open: `http://development.localhost:8000` to access site. Username is `Administrator` and password is `admin`.
+
+</details>
+
 ### Prerequisites
 
 - Linux (Ubuntu latest LTS)
