@@ -34,11 +34,14 @@ cd frappe-bench
 Start bench
 
 ```shell
+bench start
+# login with admin and then stop bench, helps in building assets.
 sed -i s'/web/# web/g' ./Procfile
 bench start
 ```
 
-Start gunicorn
+Start gunicorn in another terminal
+
 ```shell
 OTEL_EXPORTER_OTLP_TRACES_INSECURE=true OTEL_EXPORTER_OTLP_ENDPOINT=jaeger:4317 OTEL_RESOURCE_ATTRIBUTES=service.name=frappe-bench-gunicorn /workspace/development/frappe-bench/env/bin/opentelemetry-instrument \
     /workspace/development/frappe-bench/env/bin/gunicorn \
