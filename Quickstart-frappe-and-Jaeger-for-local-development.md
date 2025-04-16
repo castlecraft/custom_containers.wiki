@@ -14,13 +14,13 @@ Edit `.devcontainer/docker-compose.yml` and add `jaeger`
 ```yaml
 services:
 # ...
-    all-in-one:
-        container_name: jaeger
-        environment:
-            - COLLECTOR_ZIPKIN_HOST_PORT=:9411
-        ports:
-            - 16686:16686
-        image: jaegertracing/all-in-one:1.68.0
+  all-in-one:
+    container_name: jaeger
+    environment:
+      - COLLECTOR_ZIPKIN_HOST_PORT=:9411
+    ports:
+      - 16686:16686
+    image: jaegertracing/all-in-one:1.68.0
 ```
 
 Re-open in VS Code Devcontainer and execute:
