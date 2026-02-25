@@ -64,7 +64,10 @@ graph TD
 ### 3.2. Application and Data Management
 * **Helm Charts:** Deployment is standardized using Helm, allowing for environment-specific configuration (staging vs. production) while maintaining a consistent base template.
 * **Custom Worker Deployment:** ERPNext background jobs (Long Jobs, Short Jobs, and Scheduled Jobs) are decoupled into dedicated worker pods. This allows for independent scaling based on queue depth without impacting web-server performance.
-* **Container Image Strategy:** * CI/CD pipelines automate the building of custom Frappe/ERPNext images.
+* **CI/CD and Container Registry:**
+    * **Build Pipeline:** Automated CI/CD pipelines trigger on every push to the build repository, generating production-ready images.
+    * **Private Container Registry:** All custom-built images (e.g., `erpnext-worker`, `erpnext-nginx`) are pushed to a secure, private container registry (such as Harbor, GitHub Packages, or AWS ECR).
+    * **Image Pull Secrets:** The Kubernetes cluster is configured with `imagePullSecrets` to securely authenticate with the registry, ensuring that only authorized nodes can pull the application images.
     * *Template Repository:* `https://github.com/your-org/erpnext-builds`
 * **NFS-Subdir-External-Provisioner:** Crucial for ERPNext’s multi-tenant architecture, this provisioner allows for **ReadWriteMany (RWX)** storage. This ensures that site-specific assets, such as user-uploaded files and generated PDFs, are accessible across all running pods in the cluster.
 * **Cert-Manager:** Automatically manages the issuance and renewal of SSL/TLS certificates. By using the `dns01` challenge with providers like Cloudflare or AWS Route53, it can secure the cluster without exposing internal validation endpoints.
@@ -76,7 +79,7 @@ graph TD
 * **Kubernetes RBAC:** Access to the cluster is controlled via Role-Based Access Control (RBAC), ensuring that only authorized CI/CD runners or senior DevOps engineers can modify production workloads.
 * **GitOps Security:**
     * *Repository:* `https://github.com/your-org/erpnext-gitops`
-    * **Secret Management:** To avoid "leaked credentials" in Git history, sensitive values (API keys, DB passwords) are encrypted using tools like **Sealed Secrets**, **SOPS**, or integrated with an **External Secrets Operator** (HashiCorp Vault/AWS Secret Manager).
+    * **Secret Management:** To avoid "leaked credentials" in Git history, sensitive values (API keys, DB passwords, Registry credentials) are encrypted using tools like **Sealed Secrets**, **SOPS**, or integrated with an **External Secrets Operator**.
 
 ## 5. Backup and Disaster Recovery
 * **Automated Scheduling:** A Kubernetes `CronJob` executes daily backups using the native Frappe backup utility to ensure database consistency.
