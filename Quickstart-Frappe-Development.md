@@ -11,10 +11,11 @@ mv development/vscode-example development/.vscode
 code .
 ```
 
-Re-open in VS Code Devcontainer and execute:
+Re-open in VS Code Devcontainer and execute to install frappe version 16 development setup:
 
 ```shell
-./installer.py
+echo "[]" > apps-example.json
+./installer.py --frappe-branch=version-16
 ```
 
 Wait for the script to complete, enter the `frappe-bench` directory and execute `bench start` to start development.
