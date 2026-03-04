@@ -3,9 +3,9 @@
 Prepare frappe_docker development setup locally and open in VS Code.
 
 ```shell
-git clone https://github.com/frappe/frappe --depth=1 my-project
+git clone https://github.com/frappe/frappe_docker --depth=1 my-project
 cd my-project
-rm -rf .git
+rm -rf $(ls -A | grep -Ev "development|devcontainer-example") .git
 mv devcontainer-example .devcontainer
 mv development/vscode-example development/.vscode
 code .
