@@ -3,7 +3,7 @@
 Prepare frappe_docker development setup locally and open in VS Code.
 
 ```shell
-ls -A | grep -Ev "^(development|devcontainer-example)$" | xargs -d '\n' rm -rf
+git clone https://github.com/frappe/frappe --depth=1 my-project
 cd my-project
 rm -rf .git
 mv devcontainer-example .devcontainer
